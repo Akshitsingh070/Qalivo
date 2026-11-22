@@ -34,57 +34,7 @@
 - **Deployment & Containers**: Docker, Docker Compose, Nginx.
 
 ---
-
-## 3. Project Architecture
-
-```
-Qalivo/
-├── frontend/                   # React + Vite + TypeScript SPA
-│   ├── src/
-│   │   ├── pages/              # Landing, Dashboard, Upload, Editor, Preview, Export
-│   │   ├── services/           # Axios API Client
-│   │   ├── stores/             # Zustand Global State
-│   │   └── types/              # TypeScript Definitions
-│   ├── package.json
-│   └── vite.config.ts
-│
-├── backend/                    # FastAPI Backend Application
-│   ├── app/
-│   │   ├── api/v1/             # REST Endpoints (upload, convert, jobs, styles, etc.)
-│   │   ├── core/               # Security, JWT Auth, Settings
-│   │   ├── db/                 # SQLAlchemy Models and Engine
-│   │   ├── schemas/            # Pydantic v2 Models
-│   │   ├── services/           # PDF Processor, Font Engine, Notebook Renderer, Compression
-│   │   └── workers/            # Celery Tasks and Conversion Pipeline
-│   ├── fonts/                  # TrueType Handwriting Fonts (Kalam, Caveat, etc.)
-│   ├── storage/                # Local Object Store (uploads, outputs)
-│   ├── tests/                  # Pytest Unit & Integration Suite
-│   └── pyproject.toml
-│
-├── ai-model/                   # Custom AI Handwriting Model Architecture
-│   ├── datasets/               # Consented Dataset Loaders & Licensing Registry
-│   ├── preprocessing/          # Image Normalization & Augmentation
-│   ├── models/                 # TextEncoder, StyleEncoder, Generator, Discriminator
-│   ├── training/               # GPU/CPU Training Pipeline
-│   ├── inference/              # Model Loading & Line Generation Engine
-│   └── configs/                # Hyperparameters & Model Configuration
-│
-├── handwriting-dataset/        # Consented Handwriting Samples & Annotations
-│   ├── writer_001/
-│   │   ├── images/             # Raw Line PNGs
-│   │   └── annotations.json    # Transcriptions, Styles, and Metadata
-│   └── metadata.csv            # Contributor Consent Audit
-│
-├── docker/                     # Production Container Configurations
-│   ├── docker-compose.yml
-│   ├── Dockerfile.backend
-│   ├── Dockerfile.frontend
-│   └── nginx.conf
-│
-└── README.md
-```
-
----
+structure will update later after changes 
 
 ## 4. API Endpoints
 
@@ -108,48 +58,6 @@ All endpoints are versioned under `/api/v1`:
 ---
 
 ## 5. Setup & Running Instructions
-
-### Local Development (Quickstart)
-
-#### 1. Backend:
-```bash
-cd backend
-
-# Run the test suite
-python -m pytest tests -v
-
-# Start the development server
-python -m uvicorn app.main:app --reload --port 8000
-```
-API Documentation will be live at: `http://localhost:8000/docs`
-
-#### 2. Frontend:
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Web application interface will be live at: `http://localhost:5173`
-
----
-
-## 6. Docker Deployment
-
-Deploy the complete multi-service stack with a single command:
-
-```bash
-cd docker
-docker compose up --build -d
-```
-
-Services started:
-- **Frontend**: `http://localhost:3000`
-- **Backend API**: `http://localhost:8000`
-- **PostgreSQL**: Port `5432`
-- **Redis Queue**: Port `6379`
-- **Celery Worker**: Background conversion processor
-
----
 
 ## 7. AI Model & Dataset Ethics
 
