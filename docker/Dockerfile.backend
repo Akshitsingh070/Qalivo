@@ -1,0 +1,34 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# Install system dependencies for Pillow, PyMuPDF, and PostgreSQL
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc \
+    g++ \
+    libpq-dev \
+    libgl1 \
+    libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install uv for high-speed package management
+RUN pip install uv
+
+# Copy dependencies manifest
+COPY backend/pyproject.toml ./
+COPY backend/.env.example .env
+
+# Install backend dependencies
+RUN uv pip install --system -r <(uv pip compile pyproject.toml) || \
+    uv pip install --system fastapi "uvicorn[standard]" pydantic pydantic-settings sqlalchemy alembic psycopg2-binary python-multipart "python-jose[cryptography]" "passlib[bcrypt]" celery redis pillow reportlab pymupdf numpy
+
+# Copy application source code
+COPY backend/app ./app
+COPY backend/fonts ./fonts
+COPY backend/tests ./tests
+
+RUN mkdir -p /app/storage/uploads /app/storage/outputs
+
+EXPOSE 8000
+
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

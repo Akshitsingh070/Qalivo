@@ -1,0 +1,41 @@
+# Qalivo AI Handwriting Model Training Configuration
+
+model:
+  name: "qalivo-cgan-handwriting"
+  version: "1.0.0"
+  vocab_size: 128
+  text_dim: 256
+  style_dim: 256
+  noise_dim: 128
+  target_height: 64
+
+dataset:
+  root: "handwriting-dataset"
+  train_split_ratio: 0.70
+  val_split_ratio: 0.15
+  test_split_ratio: 0.15
+  max_text_length: 100
+
+training:
+  batch_size: 16
+  learning_rate: 0.0002
+  beta1: 0.5
+  beta2: 0.999
+  epochs: 100
+  checkpoint_interval: 10
+  eval_interval: 5
+  seed: 42
+
+augmentation:
+  max_rotation_degrees: 3.0
+  brightness_variation: 0.15
+  blur_probability: 0.3
+
+hardware:
+  device: "auto"  # cuda | mps | cpu
+  num_workers: 4
+  pin_memory: true
+
+tracking:
+  mlflow_enabled: true
+  experiment_name: "qalivo-handwriting-v1"

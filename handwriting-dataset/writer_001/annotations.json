@@ -1,0 +1,16 @@
+[
+  {
+    "writer_id": "writer_001",
+    "image": "line_001.png",
+    "text": "Machine learning transforms documents into knowledge.",
+    "style": "neat",
+    "language": "en"
+  },
+  {
+    "writer_id": "writer_001",
+    "image": "line_002.png",
+    "text": "Artificial intelligence produces realistic handwriting.",
+    "style": "neat",
+    "language": "en"
+  }
+]

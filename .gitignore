@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# Environment variables & secrets
+.env
+!.env.example
+
+# Database & runtime storage
+*.db
+*.sqlite
+*.sqlite3
+backend/qalivo.db
+backend/storage/uploads/*
+!backend/storage/uploads/.gitkeep
+backend/storage/outputs/*
+!backend/storage/outputs/.gitkeep
+
+# Testing & caches
+.pytest_cache/
+.coverage
+htmlcov/
+mlruns/
+.vite/
+
+# Operating System
+.DS_Store
+Thumbs.db
+desktop.ini
