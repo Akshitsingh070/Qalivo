@@ -1,4 +1,4 @@
-# Qalivo — AI Handwriting Generation Platform
+# Qalivo — Handy notes directly from your pdf/word file (work in progress)
 
 > **Transform digital PDFs into realistic handwritten notebook pages.**
 
